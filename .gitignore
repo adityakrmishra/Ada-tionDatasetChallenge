@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.log
+venv/
+.venv/
+data/models/
+*.zip
+*.tgz
+*.safetensors
+
