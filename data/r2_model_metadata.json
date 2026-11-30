@@ -1,0 +1,9 @@
+{
+  "experiment_id": "ad6df4a3-3598-4e25-a3e6-e7c8d42cc182",
+  "dataset_id": "cb69de5e-0ce4-492c-bed4-a2ea2575cb9f",
+  "base_model": "Qwen/Qwen3.5-2B",
+  "training_method": "instruction",
+  "status": "succeeded",
+  "credits_consumed": 0.0,
+  "trained_model_name": "Qwen/Qwen3.5-2B"
+}

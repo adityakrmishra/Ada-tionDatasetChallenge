@@ -1,0 +1,14 @@
+{
+  "experiment_id": "ebd5d75a-9cc2-4c32-86fb-90261630ad9a",
+  "dataset_id": "cb69de5e-0ce4-492c-bed4-a2ea2575cb9f",
+  "status": "succeeded",
+  "lora_r": 32.0,
+  "lora_alpha": 64.0,
+  "epochs": 7.0,
+  "learning_rate": 0.0001,
+  "iterations_completed": 3.0,
+  "best_win_rate": 0.6352,
+  "train_loss": 0.4695,
+  "eval_loss": 0.9575,
+  "renamed_keys": 192
+}

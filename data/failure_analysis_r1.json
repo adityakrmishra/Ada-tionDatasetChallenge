@@ -1,0 +1,17 @@
+[
+  {
+    "category": "scope_error",
+    "failed_count": 3,
+    "failure_share": 60.0
+  },
+  {
+    "category": "index_out_of_range",
+    "failed_count": 1,
+    "failure_share": 20.0
+  },
+  {
+    "category": "logic_error",
+    "failed_count": 1,
+    "failure_share": 20.0
+  }
+]
