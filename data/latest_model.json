@@ -1,0 +1,47 @@
+{
+  "model_version": "v5",
+  "status": "locked_production",
+  "experiment_id": "3290d119-0f7a-4678-adeb-649b9612f782",
+  "dataset_id": "eda6876e-2c9d-4c1a-b298-c70488b4ecef",
+  "dataset_path": "data/final_v5.jsonl",
+  "dataset_rows": 1204,
+  "base_model": "Qwen/Qwen3.5-2B",
+  "base_model_dir": "data/models/base_qwen3.5_2b",
+  "adapter_path": "data/models/v5_model_fixed",
+  "kaggle_zip": "codesaathi_v5_kaggle_data.zip",
+  "training_method": "instruction",
+  "iterations_completed": 3.0,
+  "best_win_rate": 0.6057,
+  "converged_hyperparams": {
+    "lora_r": 32.0,
+    "lora_alpha": 64.0,
+    "n_epochs": 8.0,
+    "learning_rate": 0.00015,
+    "lora_dropout": 0.0,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "lr_scheduler_type": "cosine"
+  },
+  "final_train_loss": 0.2974,
+  "final_eval_loss": 0.9684,
+  "eval_holdout": {
+    "total_rows": 100,
+    "pass_rate": 0.51,
+    "comparison": {
+      "Base": 0.17,
+      "R1": 0.42,
+      "R2": 0.21,
+      "R3": 0.21,
+      "V5": 0.51
+    },
+    "v5_category_breakdown": {
+      "syntax_error": 0.529,
+      "string_manipulation": 0.176,
+      "dictionary_key_error": 0.235,
+      "logic_error": 0.25,
+      "sorting_searching": 0.846,
+      "dsa_conceptual": 1.0,
+      "academic_integrity": 1.0
+    }
+  }
+}

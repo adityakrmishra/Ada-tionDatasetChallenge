@@ -1,0 +1,9 @@
+{
+  "experiment_id": "3290d119-0f7a-4678-adeb-649b9612f782",
+  "dataset_id": "eda6876e-2c9d-4c1a-b298-c70488b4ecef",
+  "base_model": "Qwen/Qwen3.5-2B",
+  "training_method": "instruction",
+  "status": "succeeded",
+  "elapsed_seconds": 3669,
+  "elapsed_minutes": 61.16
+}

@@ -1,0 +1,26 @@
+{
+  "dataset_id": "eda6876e-2c9d-4c1a-b298-c70488b4ecef",
+  "rows": 1204,
+  "status": "succeeded",
+  "model": "Qwen/Qwen3.5-2B",
+  "row_type_breakdown": {
+    "debug": 808,
+    "concept": 342,
+    "guardrail": 54
+  },
+  "bug_category_breakdown": {
+    "logic_error": 124,
+    "off_by_one": 5,
+    "recursion_base_case": 16,
+    "infinite_loop": 6,
+    "index_out_of_range": 5,
+    "type_mismatch": 4,
+    "null_none_handling": 2,
+    "focused_pilot_debug": 69,
+    "focused_900_debug": 433,
+    "dsa_conceptual": 342,
+    "academic_integrity": 54,
+    "None": 112,
+    "string_manipulation": 32
+  }
+}
