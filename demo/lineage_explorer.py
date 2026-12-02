@@ -23,14 +23,14 @@ from config import (
 
 # Ordered with final_v5 first so it loads as the default UI selection
 DATASET_MAP = {
-    "🏆 final_v5.jsonl (Locked Final — 1,204 Verified Rows)": DATA_DIR / "final_v5.jsonl",
-    "✨ verified_logic_string_300.jsonl (Clean Round-2 Logic+String 130)": DATA_DIR / "verified_logic_string_300.jsonl",
-    "📦 final_v3.jsonl (Previous 1,074 Clean Rows)": DATA_DIR / "final_v3.jsonl",
-    "🌱 seed_v0.jsonl (125 Seeds)": DATA_DIR / "seed_v0.jsonl",
-    "✅ verified_r1.jsonl (Verified R1)": DATA_DIR / "verified_r1.jsonl",
-    "✅ verified_r2.jsonl (Verified R2 Targeted)": DATA_DIR / "verified_r2.jsonl",
-    "🔒 eval_holdout.jsonl (Gold Eval Benchmark — 100)": DATA_DIR / "eval_holdout.jsonl",
-    "🔍 probe_set.jsonl (Active Learning Probe — 50)": DATA_DIR / "probe_set.jsonl",
+    "final_v5.jsonl (Locked Final — 1,204 Verified Rows)": DATA_DIR / "final_v5.jsonl",
+    "verified_logic_string_300.jsonl (Clean Round-2 Logic+String 130)": DATA_DIR / "verified_logic_string_300.jsonl",
+    "final_v3.jsonl (Previous 1,074 Clean Rows)": DATA_DIR / "final_v3.jsonl",
+    "seed_v0.jsonl (125 Seeds)": DATA_DIR / "seed_v0.jsonl",
+    "verified_r1.jsonl (Verified R1)": DATA_DIR / "verified_r1.jsonl",
+    "verified_r2.jsonl (Verified R2 Targeted)": DATA_DIR / "verified_r2.jsonl",
+    "eval_holdout.jsonl (Gold Eval Benchmark — 100)": DATA_DIR / "eval_holdout.jsonl",
+    "probe_set.jsonl (Active Learning Probe — 50)": DATA_DIR / "probe_set.jsonl",
 }
 
 DEMO_PROVENANCE_ROWS = [
@@ -146,18 +146,18 @@ def format_lineage_trail(row_dict: dict, dataset_name: str = "final_v5.jsonl") -
     inv_path = _clean(row_dict.get("invocation_path")) or "strict_sandbox"
     return (
         f"Origin [{prov.get('source')} | {prov.get('license')}] "
-        f"──▶ Parent [{parent}] "
-        f"──▶ Round {round_num if round_num is not None else 0} "
-        f"──▶ Strict Verifier [{prov.get('verifier_status')} via {inv_path}] "
-        f"──▶ Merged Dataset [final_v5.jsonl ({FINAL_DATASET_ID[:8]}...)] "
-        f"──▶ Locked Model [V5 ({FINAL_EXPERIMENT_ID[:8]}...)]"
+        f"-> Parent [{parent}] "
+        f"-> Round {round_num if round_num is not None else 0} "
+        f"-> Strict Verifier [{prov.get('verifier_status')} via {inv_path}] "
+        f"-> Merged Dataset [final_v5.jsonl ({FINAL_DATASET_ID[:8]}...)] "
+        f"-> Locked Model [V5 ({FINAL_EXPERIMENT_ID[:8]}...)]"
     )
 
 
 def render_provenance_card(row_dict: dict, dataset_name: str = "final_v5.jsonl"):
     prov = get_provenance(row_dict, dataset_name=dataset_name)
 
-    st.markdown("### 🏷️ Row Provenance Metadata")
+    st.markdown("### Row Provenance Metadata")
     cols = st.columns(4)
     with cols[0]:
         st.metric("Row ID", str(prov.get("id") or "N/A"))
@@ -173,7 +173,7 @@ def render_provenance_card(row_dict: dict, dataset_name: str = "final_v5.jsonl")
         st.metric("Parent Seed", str(_clean(prov.get("parent_seed_id")) or "seed_v0 / pipeline"))
 
     if prov.get("verifier_error"):
-        st.warning(f"⚠️ Verifier Error / Diagnostic: {prov['verifier_error']}")
+        st.warning(f"Verifier Error / Diagnostic: {prov['verifier_error']}")
 
     st.markdown("---")
     cat_label = _clean(row_dict.get("bug_category")) or "general"
@@ -185,13 +185,13 @@ def render_provenance_card(row_dict: dict, dataset_name: str = "final_v5.jsonl")
     if row_type == "debug":
         c1, c2 = st.columns(2)
         with c1:
-            st.markdown("**🐛 Buggy Code / Prompt Snippet:**")
+            st.markdown("**Buggy Code / Prompt Snippet:**")
             st.code(buggy_code or _clean(row_dict.get("prompt")) or "# None", language="python")
         with c2:
-            st.markdown("**✅ Verified Fixed Code (`# FIXED_CODE`):**")
+            st.markdown("**Verified Fixed Code (`# FIXED_CODE`):**")
             st.code(fixed_code or "# None", language="python")
 
-    st.markdown("**💬 Hinglish Explanation / Full Assistant Response:**")
+    st.markdown("**Hinglish Explanation / Full Assistant Response:**")
     st.info(
         _clean(row_dict.get("explanation_hinglish"))
         or _clean(row_dict.get("response"))
@@ -199,5 +199,5 @@ def render_provenance_card(row_dict: dict, dataset_name: str = "final_v5.jsonl")
         or "N/A"
     )
 
-    st.markdown("#### 🔄 End-to-End Lineage Trail")
+    st.markdown("#### End-to-End Lineage Trail")
     st.code(format_lineage_trail(row_dict, dataset_name=dataset_name), language="text")

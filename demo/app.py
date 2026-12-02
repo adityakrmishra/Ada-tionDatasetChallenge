@@ -31,7 +31,6 @@ from verifier.run_verifier import verify_debug_fix
 
 st.set_page_config(
     page_title="CodeSaathi — Hinglish Code Debugging Assistant (V5)",
-    page_icon="🧑‍💻",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -53,7 +52,7 @@ st.markdown(
 )
 
 with st.sidebar:
-    st.markdown("## CodeSaathi 🧑‍💻")
+    st.markdown("## CodeSaathi")
     st.caption("A verified, self-improving data pipeline for Hinglish code-debugging")
     st.markdown("---")
     st.markdown(
@@ -61,44 +60,44 @@ with st.sidebar:
 **Locked Final Model: V5**
 - **Experiment ID:** `{FINAL_EXPERIMENT_ID}`
 - **Dataset:** `final_v5.jsonl` (`{FINAL_DATASET_ID[:8]}...`, 1,204 rows)
-- **Adapter:** `data/models/v5_model_fixed/`
-- **Gold Eval Holdout:** **51.0%** *(Base 17% → R1 42% → R2/R3 21% → V5 51%)*
+- **Adapter:** `data/models/v5_model_fixed`
+- **Gold Eval Holdout:** **51.0%** *(Base 17% -> R1 42% -> R2/R3 21% -> V5 51%)*
         """
     )
     st.markdown("---")
     st.markdown(
         """
 **Core Principles**
-- **Execution Oracle:** Strict `stdout == expected_output` across $\\ge 2$ cases.
+- **Execution Oracle:** Strict `stdout == expected_output` across >= 2 test cases.
 - **Verification Rigor:** Caught & purged 247 weakly-verified rows (`0/300` strict).
 - **Full Provenance:** End-to-end lineage from seeds to `final_v5.jsonl`.
         """
     )
 
-st.title("🧑‍💻 CodeSaathi")
+st.title("CodeSaathi")
 st.markdown("*A Verified, Self-Improving Data Pipeline for Hinglish Code-Debugging — Production Model V5 (`51%` Eval Holdout)*")
 
 tab_compare, tab_lineage, tab_results = st.tabs([
-    "🔍 Base vs V5 Comparator",
-    "🗺️ Lineage Explorer (final_v5)",
-    "📊 Benchmark & Audit Results",
+    "Base vs V5 Comparator",
+    "Lineage Explorer (final_v5)",
+    "Benchmark & Audit Results",
 ])
 
 with tab_compare:
     st.markdown("### Compare Base Model vs Locked V5 Production Model")
     st.info(
         f"**Wired Trained Model:** `V5` (`{V5_MODEL_INFO['experiment_id']}`) | "
-        f"**Adapter Directory:** `{V5_MODEL_INFO['adapter_dir']}` | "
+        f"**Adapter:** `{V5_MODEL_INFO['adapter_dir']}` (`v5_model_fixed | Run {FINAL_EXPERIMENT_ID[:8]}`) | "
         f"**Eval Holdout:** `51%` vs Base `17%`"
     )
 
     device_status = get_runtime_device_status()
     if device_status["cuda_available"]:
-        live_label = f"🔥 Live Local GPU Inference (Single On-Demand Run — ~1–2 min max on {device_status['device_name']} fp16)"
-        preview_label = "⚡ Instant Preview (Pre-computed Sample)"
+        live_label = f"Live Local GPU Inference (Single On-Demand Run — ~1–2 min max on {device_status['device_name']} fp16)"
+        preview_label = "Instant Preview (Pre-computed — Recommended)"
     else:
-        live_label = "🔥 Live Local Inference (Unavailable on Cloud / Slow on CPU)"
-        preview_label = "⚡ Instant Preview (Pre-computed Sample — Recommended)"
+        live_label = "Live Local Inference (Requires Local GPU / Slow on CPU)"
+        preview_label = "Instant Preview (Pre-computed — Recommended)"
 
     inference_mode = st.radio(
         "Execution Mode:",
@@ -106,46 +105,46 @@ with tab_compare:
         index=0,
         horizontal=True,
     )
-    use_live = inference_mode.startswith("🔥")
+    use_live = inference_mode == live_label
 
     c1, c2 = st.columns([3, 2])
     with c1:
         buggy_code = st.text_area(
-            "🐛 Buggy Python Code",
+            "Buggy Python Code",
             value=SAMPLE_BUGGY_CODE.strip(),
             height=200,
             help="Python code containing a bug",
         )
     with c2:
         error_msg = st.text_area(
-            "⚠️ Error / Observed Failure",
+            "Error / Observed Failure",
             value=SAMPLE_ERROR,
             height=110,
             help="Test failure or exception description",
         )
-        st.info("Verifier: **Python 3 Isolated Sandbox** (3s timeout, strict `# FIXED_CODE` + $\\ge 2$ cases)")
+        st.info("Verifier: **Python 3 Isolated Sandbox** (3s timeout, strict `# FIXED_CODE` + >= 2 test cases)")
 
-    debug_clicked = st.button("🚀 Debug It! (Compare Base vs V5)", type="primary", width="stretch")
+    debug_clicked = st.button("Debug It! (Compare Base vs V5)", type="primary", width="stretch")
 
     if use_live:
         if device_status["cuda_available"]:
             st.warning(
-                f"⚡ **Single On-Demand GPU Mode (`{device_status['device_name']}`, `{device_status['vram_mb']} MiB` VRAM):** "
+                f"**Single On-Demand GPU Mode (`{device_status['device_name']}`, `{device_status['vram_mb']} MiB` VRAM):** "
                 "Configured for single on-demand generation (`device_map='cuda:0'`, `fp16`, ~12s first load + "
                 "**~1–2 minutes worst case per model** — measured `51.73s` Base / `107.02s` V5). Avoid running "
                 "sustained multi-prompt loops consecutively on 4 GB WDDM VRAM."
             )
         else:
             st.warning(
-                "⚠️ No CUDA GPU or local weights active in this runtime. Use **Instant Preview** for fast comparison "
+                "No CUDA GPU or local weights active in this runtime. Use **Instant Preview** for fast comparison "
                 "(live model weights & CUDA GPU inference require local RTX 2050 execution)."
             )
 
     if debug_clicked:
         st.markdown("---")
         models = [
-            ("base", "🟡 Base Model (Qwen/Qwen3.5-2B — 17% Holdout)"),
-            ("v5", f"🟢 Trained Model: CodeSaathi V5 ({FINAL_EXPERIMENT_ID[:8]} — 51% Holdout)"),
+            ("base", "Base Model (Qwen/Qwen3.5-2B — 17% Holdout)"),
+            ("v5", f"Trained Model: CodeSaathi V5 ({FINAL_EXPERIMENT_ID[:8]} — 51% Holdout)"),
         ]
 
         cols = st.columns(2)
@@ -174,14 +173,14 @@ with tab_compare:
                 )
 
                 if v_res["status"] == "PASS":
-                    st.success(f"✅ **VERIFIER: PASS** ({v_res['cases_passed']}/{v_res['total_cases']} test cases passed in {v_res['execution_time_ms']}ms)")
+                    st.success(f"**[PASS]** {v_res['cases_passed']}/{v_res['total_cases']} tests ({v_res['execution_time_ms']}ms)")
                 else:
-                    st.error(f"❌ **VERIFIER: FAIL** ({v_res['cases_passed']}/{v_res['total_cases']} passed)")
+                    st.error(f"**[FAIL]** {v_res['cases_passed']}/{v_res['total_cases']} tests")
                     if v_res.get("verifier_error"):
                         st.caption(f"Error: `{v_res['verifier_error']}`")
 
 with tab_lineage:
-    st.markdown("### 🗺️ Dataset Lineage & Provenance Explorer")
+    st.markdown("### Dataset Lineage & Provenance Explorer")
     st.markdown(
         f"Inspect every dataset artifact ending in **`final_v5.jsonl`** (`{FINAL_DATASET_ID}`, `1,204` strictly-verified rows) "
         f"used to train production model **V5** (`{FINAL_EXPERIMENT_ID}`)."
@@ -208,7 +207,7 @@ with tab_results:
     import numpy as np
     import matplotlib.pyplot as plt
 
-    st.markdown("### 📊 Final Evaluation Benchmark (`eval_holdout`, 100 Gold Rows)")
+    st.markdown("### Final Evaluation Benchmark (`eval_holdout`, 100 Gold Rows)")
 
     mcols = st.columns(5)
     mcols[0].metric("Base (Qwen3.5-2B)", "17%")

@@ -26,7 +26,7 @@ V5_MODEL_INFO = {
     "version": FINAL_MODEL_VERSION,
     "experiment_id": FINAL_EXPERIMENT_ID,
     "dataset_id": FINAL_DATASET_ID,
-    "adapter_dir": str(FINAL_ADAPTER_DIR),
+    "adapter_dir": "data/models/v5_model_fixed",
     "base_model_dir": str(BASE_MODEL_DIR),
     "base_model_name": BASE_MODEL_NAME,
     "eval_holdout_score": "51%",
@@ -73,7 +73,7 @@ CACHED_RESPONSES: dict[str, dict] = {
     },
     "v5": {
         "model_label": f"CodeSaathi V5 (Locked Final — {FINAL_EXPERIMENT_ID[:8]}, 51% Holdout)",
-        "adapter_loaded": str(FINAL_ADAPTER_DIR),
+        "adapter_loaded": "data/models/v5_model_fixed",
         "explanation": (
             "Arre bhai, yahan problem yeh hai ki Python ka `range(1, n)` upper bound `n` ko **exclude** "
             "karta hai (half-open interval `[1, n)`). Jab `n = 5` hota hai, loop sirf `1, 2, 3, 4` tak "
@@ -282,7 +282,7 @@ def generate_live_response(
 
     return {
         "model_label": "Base Model (Qwen/Qwen3.5-2B)" if model_variant == "base" else f"CodeSaathi V5 ({FINAL_EXPERIMENT_ID[:8]})",
-        "adapter_loaded": "Disabled (Base weights)" if model_variant == "base" else str(FINAL_ADAPTER_DIR),
+        "adapter_loaded": "Disabled (Base weights)" if model_variant == "base" else "data/models/v5_model_fixed",
         "explanation": explanation,
         "fixed_code": fixed_code,
         "raw_response": raw_text,
